@@ -2,10 +2,7 @@ package com.example.demo;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -36,5 +33,12 @@ public class ProductController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Product not found");
         }
         return ResponseEntity.ok(productMap.get(id));
+    }
+
+    @PostMapping
+    public ResponseEntity<String> createProduct(@RequestBody String newProduct) {
+        Long nextId = productMap.keySet().stream().max(Long::compare).orElse(0L) + 1;
+        productMap.put(nextId, newProduct);
+        return ResponseEntity.status(HttpStatus.CREATED).body("Created product with ID: " + nextId);
     }
 }
