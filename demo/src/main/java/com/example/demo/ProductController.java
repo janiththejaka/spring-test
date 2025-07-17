@@ -41,4 +41,13 @@ public class ProductController {
         productMap.put(nextId, newProduct);
         return ResponseEntity.status(HttpStatus.CREATED).body("Created product with ID: " + nextId);
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<String> updateProduct(@PathVariable Long id, @RequestBody String updatedProduct) {
+        if (!productMap.containsKey(id)) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Product not found");
+        }
+        productMap.put(id, updatedProduct);
+        return ResponseEntity.ok("Product fully updated successfully");
+    }
 }
