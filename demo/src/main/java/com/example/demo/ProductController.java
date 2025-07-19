@@ -50,4 +50,28 @@ public class ProductController {
         productMap.put(id, updatedProduct);
         return ResponseEntity.ok("Product fully updated successfully");
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteProduct(@PathVariable Long id) {
+        if (!productMap.containsKey(id)) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Product not found");
+        }
+        productMap.remove(id);
+        return ResponseEntity.ok("Product deleted successfully");
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<String> patchProduct(@PathVariable Long id, @RequestBody Map<String, String> updates) {
+        if (!productMap.containsKey(id)) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Product not found");
+        }
+
+        String currentName = productMap.get(id);
+        if (updates.containsKey("name")) {
+            currentName = updates.get("name"); // Extract and apply only the changed property
+        }
+
+        productMap.put(id, currentName);
+        return ResponseEntity.ok("Product partially patched successfully");
+    }
 }
